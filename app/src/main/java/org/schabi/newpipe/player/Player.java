@@ -300,10 +300,14 @@ public final class Player implements PlaybackListener, Listener {
                 new DefaultBandwidthMeter.Builder(context).build());
         loadController = new LoadController();
 
-        renderFactory = prefs.getBoolean(
+        final boolean forceSoftwareVideoDecoders = prefs.getBoolean(
+                context.getString(R.string.force_software_video_decoders_key), false);
+        final boolean useOutputSurfaceWorkaround = prefs.getBoolean(
                 context.getString(
-                        R.string.always_use_exoplayer_set_output_surface_workaround_key), false)
-                ? new CustomRenderersFactory(context) : new DefaultRenderersFactory(context);
+                        R.string.always_use_exoplayer_set_output_surface_workaround_key), false);
+        renderFactory = forceSoftwareVideoDecoders || useOutputSurfaceWorkaround
+                ? new CustomRenderersFactory(context, forceSoftwareVideoDecoders)
+                : new DefaultRenderersFactory(context);
 
         renderFactory.setEnableDecoderFallback(
                 prefs.getBoolean(
