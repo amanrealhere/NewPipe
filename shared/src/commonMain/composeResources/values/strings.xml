@@ -395,6 +395,6 @@
     <string name="could_not_import_all_files">Warning: Could not import all files.</string>
 
     <string name="force_software_video_decoders_title">Force software video decoding</string>
-    <string name="force_software_video_decoders_summary">Prefer software video decoders instead of hardware decoders. This can enable high-resolution playback on devices with limited hardware decoding support, but may use much more CPU, battery and heat. Restart the player after changing this setting. Only software codecs exposed by Android can be used.</string>
+    <string name="force_software_video_decoders_summary">Prefer software video decoders instead of hardware decoders. This can enable high-resolution playback on devices with limited hardware decoding support, but may use much more CPU, battery and heat. Restart NewPipe after changing this setting. Only software codecs exposed by Android can be used.</string>
 
 </resources>
