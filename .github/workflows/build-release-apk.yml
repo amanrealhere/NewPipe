@@ -1,4 +1,4 @@
-name: "Build unsigned release APK on master"
+name: "Build custom NewPipe APK"
 
 on:
   workflow_dispatch:
@@ -9,7 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 'master'
+          ref: 'main'
 
       - uses: actions/setup-java@v5
         with:
@@ -17,22 +17,22 @@ jobs:
           java-version: '21'
           cache: 'gradle'
 
-      - name: "Build release APK"
-        run: ./gradlew assembleRelease --stacktrace
+      - name: "Build installable APK"
+        run: ./gradlew assembleContinuous --stacktrace
 
       - name: "Rename APK"
         run: |
-          VERSION_NAME="$(jq -r ".elements[0].versionName" "app/build/outputs/apk/release/output-metadata.json")"
+          VERSION_NAME="$(jq -r ".elements[0].versionName" "app/build/outputs/apk/continuous/output-metadata.json")"
           echo "Version name: $VERSION_NAME" >> "$GITHUB_STEP_SUMMARY"
           echo '```json' >> "$GITHUB_STEP_SUMMARY"
           cat "app/build/outputs/apk/release/output-metadata.json" >> "$GITHUB_STEP_SUMMARY"
           echo >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           # assume there is only one APK in that folder
-          mv app/build/outputs/apk/release/*.apk "app/build/outputs/apk/release/NewPipe_v$VERSION_NAME.apk"
+          mv app/build/outputs/apk/continuous/*.apk "app/build/outputs/apk/continuous/CustomNewPipe_v$VERSION_NAME.apk"
 
       - name: "Upload APK"
         uses: actions/upload-artifact@v7
         with:
-          name: app
+          name: custom-newpipe-apk
           path: app/build/outputs/apk/release/*.apk
