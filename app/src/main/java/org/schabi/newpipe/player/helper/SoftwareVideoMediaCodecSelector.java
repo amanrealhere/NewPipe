@@ -42,11 +42,6 @@ public final class SoftwareVideoMediaCodecSelector implements MediaCodecSelector
         return Collections.unmodifiableList(softwareDecoders);
     }
 
-    @Override
-    public MediaCodecInfo getPassthroughDecoderInfo()
-            throws MediaCodecUtil.DecoderQueryException {
-        return delegate.getPassthroughDecoderInfo();
-    }
 
     private static boolean isSoftwareCodec(final String codecName) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
