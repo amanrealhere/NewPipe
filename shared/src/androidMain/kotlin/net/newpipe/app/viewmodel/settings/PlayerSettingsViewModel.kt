@@ -12,11 +12,13 @@ import kotlinx.coroutines.flow.StateFlow
 import net.newpipe.app.preferences.ExoPlayerPreferences.DEFAULT_ALWAYS_USE_SET_OUTPUT_SURFACE_WORKAROUND
 import net.newpipe.app.preferences.ExoPlayerPreferences.DEFAULT_DISABLE_MEDIA_TUNNELING
 import net.newpipe.app.preferences.ExoPlayerPreferences.DEFAULT_PROGRESSIVE_LOAD_INTERVAL
+import net.newpipe.app.preferences.ExoPlayerPreferences.DEFAULT_FORCE_SOFTWARE_VIDEO_DECODERS
 import net.newpipe.app.preferences.ExoPlayerPreferences.DEFAULT_USE_EXOPLAYER_DECODER_FALLBACK
 import net.newpipe.app.preferences.ExoPlayerPreferences.KEY_ALWAYS_USE_SET_OUTPUT_SURFACE_WORKAROUND
 import net.newpipe.app.preferences.ExoPlayerPreferences.KEY_DISABLED_MEDIA_TUNNELING_AUTOMATICALLY
 import net.newpipe.app.preferences.ExoPlayerPreferences.KEY_DISABLE_MEDIA_TUNNELING
 import net.newpipe.app.preferences.ExoPlayerPreferences.KEY_PROGRESSIVE_LOAD_INTERVAL
+import net.newpipe.app.preferences.ExoPlayerPreferences.KEY_FORCE_SOFTWARE_VIDEO_DECODERS
 import net.newpipe.app.preferences.ExoPlayerPreferences.KEY_USE_EXOPLAYER_DECODER_FALLBACK
 import net.newpipe.app.preferences.ExoPlayerPreferences.MEDIA_TUNNELING_AUTO_DISABLED
 import net.newpipe.app.preferences.ExoPlayerPreferences.MEDIA_TUNNELING_FLAG_UNSET
@@ -28,6 +30,12 @@ class PlayerSettingsViewModel(private val settings: Settings) : ViewModel() {
 
     val progressiveLoadInterval: StateFlow<String>
         field = stringFlow(KEY_PROGRESSIVE_LOAD_INTERVAL, DEFAULT_PROGRESSIVE_LOAD_INTERVAL)
+
+    val forceSoftwareVideoDecoders: StateFlow<Boolean>
+        field = booleanFlow(
+            KEY_FORCE_SOFTWARE_VIDEO_DECODERS,
+            DEFAULT_FORCE_SOFTWARE_VIDEO_DECODERS
+        )
 
     val useExoplayerDecoderFallback: StateFlow<Boolean>
         field = booleanFlow(
@@ -54,6 +62,9 @@ class PlayerSettingsViewModel(private val settings: Settings) : ViewModel() {
 
     fun setProgressiveLoadInterval(value: String) =
         progressiveLoadInterval.persist(KEY_PROGRESSIVE_LOAD_INTERVAL, value)
+
+    fun setForceSoftwareVideoDecoders(value: Boolean) =
+        forceSoftwareVideoDecoders.persist(KEY_FORCE_SOFTWARE_VIDEO_DECODERS, value)
 
     fun setUseExoplayerDecoderFallback(value: Boolean) =
         useExoplayerDecoderFallback.persist(KEY_USE_EXOPLAYER_DECODER_FALLBACK, value)
