@@ -32,7 +32,7 @@ jobs:
           echo >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           # assume there is only one APK in that folder
-          mv app/build/outputs/apk/continuous/*.apk "app/build/outputs/apk/continuous/CustomNewPipe_v$VERSION_NAME.apk"
+          mv app/build/outputs/apk/release/*.apk "app/build/outputs/apk/release/CustomNewPipe_v$VERSION_NAME.apk"
 
       - name: "Upload APK"
         uses: actions/upload-artifact@v7
