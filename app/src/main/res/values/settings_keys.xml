@@ -53,6 +53,7 @@
         <item>30000</item>
     </string-array>
 
+    <string name="force_software_video_decoders_key">force_software_video_decoders_key</string>
     <string name="progressive_load_interval_key">progressive_load_interval</string>
     <string name="progressive_load_interval_default_value">64</string>
     <string name="progressive_load_interval_exoplayer_default_value">exoplayer_default</string>
