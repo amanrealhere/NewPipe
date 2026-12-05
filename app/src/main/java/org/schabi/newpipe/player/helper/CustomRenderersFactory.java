@@ -21,9 +21,16 @@ import java.util.ArrayList;
  * </p>
  */
 public final class CustomRenderersFactory extends DefaultRenderersFactory {
+    private final boolean forceSoftwareVideoDecoders;
 
     public CustomRenderersFactory(final Context context) {
+        this(context, false);
+    }
+
+    public CustomRenderersFactory(final Context context,
+                                  final boolean forceSoftwareVideoDecoders) {
         super(context);
+        this.forceSoftwareVideoDecoders = forceSoftwareVideoDecoders;
     }
 
     @SuppressWarnings("checkstyle:ParameterNumber")
@@ -36,8 +43,10 @@ public final class CustomRenderersFactory extends DefaultRenderersFactory {
                                        final VideoRendererEventListener eventListener,
                                        final long allowedVideoJoiningTimeMs,
                                        final ArrayList<Renderer> out) {
+        final MediaCodecSelector selectedCodecSelector = forceSoftwareVideoDecoders
+                ? new SoftwareVideoMediaCodecSelector(mediaCodecSelector) : mediaCodecSelector;
         out.add(new CustomMediaCodecVideoRenderer(context, getCodecAdapterFactory(),
-                mediaCodecSelector, allowedVideoJoiningTimeMs, enableDecoderFallback, eventHandler,
+                selectedCodecSelector, allowedVideoJoiningTimeMs, enableDecoderFallback, eventHandler,
                 eventListener, MAX_DROPPED_VIDEO_FRAME_COUNT_TO_NOTIFY));
     }
 }
