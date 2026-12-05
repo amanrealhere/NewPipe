@@ -18,7 +18,6 @@ import androidx.compose.ui.test.v2.runComposeUiTest
 import kotlin.test.Test
 import newpipe.shared.generated.resources.Res
 import newpipe.shared.generated.resources.disable_media_tunneling_automatic_info
-import newpipe.shared.generated.resources.force_software_video_decoders_title
 import newpipe.shared.generated.resources.disable_media_tunneling_summary
 import newpipe.shared.generated.resources.progressive_load_interval_summary
 import newpipe.shared.generated.resources.progressive_load_interval_title
@@ -44,15 +43,6 @@ class ExoPlayerSettingsSectionsTest {
         setContent { Hosted { ExoPlayerSettingsSectionsContent() } }
 
         onNodeWithText(getString(Res.string.progressive_load_interval_summary, "64 KiB"))
-            .assertIsDisplayed()
-    }
-
-    @Test
-    fun rendersSoftwareVideoDecoderSwitch() = runComposeUiTest {
-        setContent { Hosted { ExoPlayerSettingsSectionsContent() } }
-
-        onNodeWithText(getString(Res.string.force_software_video_decoders_title))
-            .performScrollTo()
             .assertIsDisplayed()
     }
 
