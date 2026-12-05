@@ -17,7 +17,6 @@ import net.newpipe.app.composable.SwitchPreference
 import net.newpipe.app.preferences.ExoPlayerPreferences.DEFAULT_ALWAYS_USE_SET_OUTPUT_SURFACE_WORKAROUND
 import net.newpipe.app.preferences.ExoPlayerPreferences.DEFAULT_DISABLE_MEDIA_TUNNELING
 import net.newpipe.app.preferences.ExoPlayerPreferences.DEFAULT_PROGRESSIVE_LOAD_INTERVAL
-import net.newpipe.app.preferences.ExoPlayerPreferences.DEFAULT_FORCE_SOFTWARE_VIDEO_DECODERS
 import net.newpipe.app.preferences.ExoPlayerPreferences.DEFAULT_USE_EXOPLAYER_DECODER_FALLBACK
 import net.newpipe.app.preferences.ExoPlayerPreferences.PROGRESSIVE_LOAD_INTERVALS
 import net.newpipe.app.preferences.ExoPlayerPreferences.PROGRESSIVE_LOAD_INTERVAL_EXOPLAYER_DEFAULT
@@ -32,8 +31,6 @@ import newpipe.shared.generated.resources.disable_media_tunneling_title
 import newpipe.shared.generated.resources.progressive_load_interval_exoplayer_default
 import newpipe.shared.generated.resources.progressive_load_interval_summary
 import newpipe.shared.generated.resources.progressive_load_interval_title
-import newpipe.shared.generated.resources.force_software_video_decoders_summary
-import newpipe.shared.generated.resources.force_software_video_decoders_title
 import newpipe.shared.generated.resources.use_exoplayer_decoder_fallback_summary
 import newpipe.shared.generated.resources.use_exoplayer_decoder_fallback_title
 import org.jetbrains.compose.resources.stringResource
@@ -42,8 +39,6 @@ import org.koin.compose.viewmodel.koinViewModel
 @Composable
 fun ExoPlayerSettingsSections(viewModel: PlayerSettingsViewModel = koinViewModel()) {
     val progressiveLoadInterval by viewModel.progressiveLoadInterval.collectAsStateWithLifecycle()
-    val forceSoftwareVideoDecoders by viewModel.forceSoftwareVideoDecoders
-        .collectAsStateWithLifecycle()
     val useExoplayerDecoderFallback by viewModel.useExoplayerDecoderFallback
         .collectAsStateWithLifecycle()
     val disableMediaTunneling by viewModel.disableMediaTunneling.collectAsStateWithLifecycle()
@@ -55,13 +50,11 @@ fun ExoPlayerSettingsSections(viewModel: PlayerSettingsViewModel = koinViewModel
     ExoPlayerSettingsSectionsContent(
         progressiveLoadInterval = progressiveLoadInterval,
         useExoplayerDecoderFallback = useExoplayerDecoderFallback,
-        forceSoftwareVideoDecoders = forceSoftwareVideoDecoders,
         disableMediaTunneling = disableMediaTunneling,
         mediaTunnelingAutoDisabled = mediaTunnelingAutoDisabled,
         alwaysUseSetOutputSurfaceWorkaround = alwaysUseSetOutputSurfaceWorkaround,
         onProgressiveLoadIntervalChange = viewModel::setProgressiveLoadInterval,
         onUseExoplayerDecoderFallbackChange = viewModel::setUseExoplayerDecoderFallback,
-        onForceSoftwareVideoDecodersChange = viewModel::setForceSoftwareVideoDecoders,
         onDisableMediaTunnelingChange = viewModel::setDisableMediaTunneling,
         onAlwaysUseSetOutputSurfaceWorkaroundChange =
             viewModel::setAlwaysUseSetOutputSurfaceWorkaround
@@ -72,13 +65,11 @@ fun ExoPlayerSettingsSections(viewModel: PlayerSettingsViewModel = koinViewModel
 fun ExoPlayerSettingsSectionsContent(
     progressiveLoadInterval: String = DEFAULT_PROGRESSIVE_LOAD_INTERVAL,
     useExoplayerDecoderFallback: Boolean = DEFAULT_USE_EXOPLAYER_DECODER_FALLBACK,
-    forceSoftwareVideoDecoders: Boolean = DEFAULT_FORCE_SOFTWARE_VIDEO_DECODERS,
     disableMediaTunneling: Boolean = DEFAULT_DISABLE_MEDIA_TUNNELING,
     mediaTunnelingAutoDisabled: Boolean = false,
     alwaysUseSetOutputSurfaceWorkaround: Boolean = DEFAULT_ALWAYS_USE_SET_OUTPUT_SURFACE_WORKAROUND,
     onProgressiveLoadIntervalChange: (String) -> Unit = {},
     onUseExoplayerDecoderFallbackChange: (Boolean) -> Unit = {},
-    onForceSoftwareVideoDecodersChange: (Boolean) -> Unit = {},
     onDisableMediaTunnelingChange: (Boolean) -> Unit = {},
     onAlwaysUseSetOutputSurfaceWorkaroundChange: (Boolean) -> Unit = {}
 ) {
@@ -123,12 +114,6 @@ fun ExoPlayerSettingsSectionsContent(
         summary = stringResource(Res.string.use_exoplayer_decoder_fallback_summary),
         checked = useExoplayerDecoderFallback,
         onCheckedChange = onUseExoplayerDecoderFallbackChange
-    )
-    SwitchPreference(
-        title = stringResource(Res.string.force_software_video_decoders_title),
-        summary = stringResource(Res.string.force_software_video_decoders_summary),
-        checked = forceSoftwareVideoDecoders,
-        onCheckedChange = onForceSoftwareVideoDecodersChange
     )
     SwitchPreference(
         title = stringResource(Res.string.disable_media_tunneling_title),
