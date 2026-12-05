@@ -6,6 +6,9 @@ on:
     branches:
       - main
 
+permissions:
+  contents: write
+
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -24,18 +27,23 @@ jobs:
         run: ./gradlew assembleRelease --stacktrace
 
       - name: "Rename APK"
+        id: apk
         run: |
           VERSION_NAME="$(jq -r ".elements[0].versionName" "app/build/outputs/apk/release/output-metadata.json")"
           echo "Version name: $VERSION_NAME" >> "$GITHUB_STEP_SUMMARY"
-          echo '```json' >> "$GITHUB_STEP_SUMMARY"
+          echo '\`\`\`json' >> "$GITHUB_STEP_SUMMARY"
           cat "app/build/outputs/apk/release/output-metadata.json" >> "$GITHUB_STEP_SUMMARY"
           echo >> "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          echo '\`\`\`' >> "$GITHUB_STEP_SUMMARY"
           # assume there is only one APK in that folder
           mv app/build/outputs/apk/release/*.apk "app/build/outputs/apk/release/CustomNewPipe_v$VERSION_NAME.apk"
+          echo "version_name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
 
-      - name: "Upload APK"
-        uses: actions/upload-artifact@v7
+      - name: "Publish APK to GitHub Release"
+        uses: softprops/action-gh-release@v2
         with:
-          name: custom-newpipe-apk
-          path: app/build/outputs/apk/release/*.apk
+          tag_name: "custom-v${{ steps.apk.outputs.version_name }}"
+          name: "Custom NewPipe v${{ steps.apk.outputs.version_name }}"
+          generate_release_notes: true
+          files: app/build/outputs/apk/release/CustomNewPipe_v${{ steps.apk.outputs.version_name }}.apk
+          fail_on_unmatched_files: true
