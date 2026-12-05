@@ -73,6 +73,8 @@ configure<ApplicationExtension> {
         }
 
         release {
+            // Sign personal fork builds with the standard debug key so the APK can be sideloaded.
+            signingConfig = signingConfigs.getByName("debug")
             System.getProperty("packageSuffix")?.let { suffix ->
                 applicationIdSuffix = suffix
                 resValue("string", "app_name", "NewPipe $suffix")
