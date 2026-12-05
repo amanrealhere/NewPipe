@@ -17,12 +17,12 @@ jobs:
           java-version: '21'
           cache: 'gradle'
 
-      - name: "Build installable APK"
-        run: ./gradlew assembleContinuous --stacktrace
+      - name: "Build signed custom release APK"
+        run: ./gradlew assembleRelease --stacktrace
 
       - name: "Rename APK"
         run: |
-          VERSION_NAME="$(jq -r ".elements[0].versionName" "app/build/outputs/apk/continuous/output-metadata.json")"
+          VERSION_NAME="$(jq -r ".elements[0].versionName" "app/build/outputs/apk/release/output-metadata.json")"
           echo "Version name: $VERSION_NAME" >> "$GITHUB_STEP_SUMMARY"
           echo '```json' >> "$GITHUB_STEP_SUMMARY"
           cat "app/build/outputs/apk/release/output-metadata.json" >> "$GITHUB_STEP_SUMMARY"
