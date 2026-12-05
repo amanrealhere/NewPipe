@@ -8,6 +8,7 @@ package net.newpipe.app.preferences
 object ExoPlayerPreferences {
     const val KEY_PROGRESSIVE_LOAD_INTERVAL = "progressive_load_interval"
     const val KEY_USE_EXOPLAYER_DECODER_FALLBACK = "use_exoplayer_decoder_fallback_key"
+    const val KEY_FORCE_SOFTWARE_VIDEO_DECODERS = "force_software_video_decoders_key"
     const val KEY_DISABLE_MEDIA_TUNNELING = "disable_media_tunneling_key"
     const val KEY_DISABLED_MEDIA_TUNNELING_AUTOMATICALLY =
         "disabled_media_tunneling_automatically_key"
